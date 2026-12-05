@@ -31,8 +31,9 @@ const veterinarioSchema = mongoose.Schema({
     },
     token: {    
         type: String,
-        default: generarId()
+        default: generarId
     },
+    recuperacionExpira: { type: Date, select: false },
     confirmado: {
         type: Boolean,
         default: false

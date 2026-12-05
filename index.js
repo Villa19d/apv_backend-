@@ -8,7 +8,7 @@ import cors from "cors";
 dotenv.config();
 
 const app = express();
-connectDB();
+await connectDB();
 
 const dominiosPermitidos = [process.env.FRONTEND_URL]; // Aquí se define un array con los dominios permitidos para realizar solicitudes a la API. En este caso, se obtiene el valor del dominio permitido desde una variable de entorno llamada FRONTEND_URL.
 
@@ -31,7 +31,6 @@ app.use("/api/pacientes", pacienteRoutes);
 
 const PORT = process.env.PORT || 4000;
 
-app.listen(PORT, ()=>{
+app.listen(PORT, process.env.HOST || undefined, ()=>{
     console.log(`Servidor corriendo en el puerto ${PORT}`);
-    connectDB();
 });
